@@ -1,7 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import App from "./App";
+function App() {
+    return (
+        <div className="card">
+            {/*<Avatar />*/}
+            <div className="data">
+                {/*<Intro />*/}
+                {/*<SkillList />*/}
+            </div>
+        </div>
+    );
+}
 
 const rootElement = document.getElementById("root");
 const root = createRoot(rootElement);
