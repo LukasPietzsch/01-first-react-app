@@ -15,6 +15,7 @@ function App() {
             { skill: "Git", color: "lightgrey", level: "intermediate" },
             { skill: "Docker", color: "#88aaff", level: "intermediate" },
             { skill: "Python", color: "lightblue", level: "beginner" },
+            { skill: "React", color: "#55ffff", level: "beginner" },
         ]
     };
 
@@ -54,8 +55,12 @@ function SkillList({skills}) {
 function Skill({skill}) {
     return (
         <div style={{ background: skill.color }} className="skill">
-            {skill.skill}
-            {skill.level === 'advanced' ? '💪' : skill.level === 'intermediate' ? '👍' : '🐤'}
+            <span>{skill.skill}</span>
+            <span>
+                { skill.level === 'advanced' && '💪'}
+                { skill.level === 'intermediate' && '👍'}
+                { skill.level === 'beginner' && '🐤'}
+            </span>
         </div>
     );
 }
