@@ -5,16 +5,16 @@ import "./styles.css";
 
 function App() {
     const data = {
-        name: "Lukas Pietzsch",
+        skill: "Lukas Pietzsch",
         imageSource: "avatar.jpg",
         shortText: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.",
         skills: [
-            { name: "Rust", color: "orange", emoji: "🦀" },
-            { name: "Linux", color: "yellow", emoji: "🐧" },
-            { name: "C# & .NET", color: "#aa88ff", emoji: "🫂" },
-            { name: "Git", color: "lightgrey", emoji: "⚙️" },
-            { name: "Python", color: "lightblue", emoji: "🐍" },
-            { name: "Docker", color: "#88aaff", emoji: "⚓" },
+            { skill: "Rust", color: "orange", level: "advanced" },
+            { skill: "Linux", color: "yellow", level: "advanced" },
+            { skill: "C# & .NET", color: "#aa88ff", level: "intermediate" },
+            { skill: "Git", color: "lightgrey", level: "intermediate" },
+            { skill: "Docker", color: "#88aaff", level: "intermediate" },
+            { skill: "Python", color: "lightblue", level: "beginner" },
         ]
     };
 
@@ -22,41 +22,40 @@ function App() {
         <div className="card">
             <Avatar imageSource={data.imageSource} name={data.name}/>
             <div className="data">
-                <Intro name={data.name} shortText={data.shortText}/>
+                <Intro name={data.skill} shortText={data.shortText}/>
                 <SkillList skills={data.skills} />
             </div>
         </div>
     );
 }
 
-function Avatar(props) {
-    return <img className="avatar" src={props.imageSource} alt={props.name}/>;
+function Avatar({imageSource, name}) {
+    return <img className="avatar" src={imageSource} alt={name}/>;
 }
 
-function Intro(props) {
+function Intro({name, shortText}) {
     return (<div className="intro">
-        <h1>{props.name}</h1>
-        <p>{props.shortText}</p>
+        <h1>{name}</h1>
+        <p>{shortText}</p>
     </div>);
 }
 
-function SkillList(props) {
-    const skills = props.skills;
-    // let item = skills[0];
+function SkillList({skills}) {
 
     return (
         <div className="skill-list">
             { skills.map((item) => (
-                <Skill name = {item.name} color={item.color} emoji = {item.emoji}  />
+                <Skill skill = {item}  />
             ))}
         </div>
     );
 }
 
-function Skill(props) {
+function Skill({skill}) {
     return (
-        <div style={{ background: props.color }} className="skill">
-            {props.name} {props.emoji}
+        <div style={{ background: skill.color }} className="skill">
+            {skill.skill}
+            {skill.level === 'advanced' ? '💪' : skill.level === 'intermediate' ? '👍' : '🐤'}
         </div>
     );
 }
