@@ -9,30 +9,49 @@ function Counter() {
   const [step, setStep] = useState(1);
   const [count, setCount] = useState(0);
 
+  function handleResetState() {
+    setStep(1);
+    setCount(0);
+  }
+
   const date = new Date();
   date.setDate(date.getDate() + count);
 
   return (
     <div>
       <div>
-        <button onClick={() => setStep((s) => (s > 1 ? s - 1 : s))}>-</button>
+        <input
+          type="range"
+          min="1"
+          max="25"
+          value={step}
+          onChange={(e) => setStep(Number(e.target.value))}
+        />
         <span>Step: {step}</span>
-        <button onClick={() => setStep((s) => s + 1)}>+</button>
       </div>
       <div>
         <button onClick={() => setCount((c) => c - step)}>-</button>
-        <span>Counter: {count}</span>
+        <input
+          type="text"
+          value={count}
+          onChange={(e) => setCount(Number(e.target.value))}
+        />
         <button onClick={() => setCount((c) => c + step)}>+</button>
       </div>
 
-      <span>
+      <div>
         <span>
           {count === 0 && "Today is "}
           {count > 0 && `${count} days from today is `}
           {count < 0 && `${count} days ago today was `}
         </span>
         <span>{date.toLocaleDateString()}</span>
-      </span>
+      </div>
+      {count !== 0 && (
+        <div>
+          <button onClick={handleResetState}>Reset</button>
+        </div>
+      )}
     </div>
   );
 }
