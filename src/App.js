@@ -25,6 +25,16 @@ export default function App() {
 }
 
 function Accordion({ data }) {
+  const [currOpen, setCurrOpen] = useState(null);
+
+  function handleOpen(num) {
+    if (currOpen !== num) {
+      setCurrOpen(num);
+    } else {
+      setCurrOpen(null);
+    }
+  }
+
   return (
     <div className="accordion">
       {data.map((item, index) => (
@@ -32,18 +42,21 @@ function Accordion({ data }) {
           key={item.title}
           num={index + 1}
           title={item.title}
-          text={item.text}
-        />
+          currOpen={currOpen}
+          onOpen={handleOpen}
+        >
+          <p>{item.text}</p>
+        </AccordionItem>
       ))}
     </div>
   );
 }
 
-function AccordionItem({ num, title, text }) {
-  const [isOpen, setIsOpen] = useState(false);
+function AccordionItem({ num, title, children, currOpen, onOpen }) {
+  const isOpen = currOpen === num;
 
   function handleToggle() {
-    setIsOpen((o) => !o);
+    onOpen(num);
   }
 
   return (
@@ -51,7 +64,7 @@ function AccordionItem({ num, title, text }) {
       <p className="number">{num < 10 ? "0" + num : num}</p>
       <p className="title">{title}</p>
       <p className="icon">{isOpen ? "-" : "+"}</p>
-      {isOpen && <div className="content-box">{text}</div>}
+      {isOpen && <div className="content-box">{children}</div>}
     </div>
   );
 }
