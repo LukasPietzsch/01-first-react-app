@@ -1,4 +1,5 @@
 import "./styles.css";
+import { useState } from "react";
 
 export default function App() {
   return (
@@ -34,6 +35,36 @@ export default function App() {
   );
 }
 
-function TextExpander() {
-  return <div>TODO</div>;
+function TextExpander({
+  children = "",
+  buttonColor = "blue",
+  expanded = false,
+  expandButtonText = "Show more",
+  collapseButtonText = "Show less",
+  collapsedNumWords = 18,
+  className = "",
+}) {
+  const [isExpanded, setIsExpanded] = useState(expanded);
+
+  const displayText = !isExpanded
+    ? children
+        .toString()
+        .split(" ")
+        .reduce((res, cur, index, _) =>
+          index < collapsedNumWords ? res + " " + cur : res,
+        ) + "..."
+    : children;
+
+  return (
+    <div className={className}>
+      <span>{displayText}</span>
+      <span
+        style={{ marginLeft: "0.75em", color: buttonColor, cursor: "pointer" }}
+        role="button"
+        onClick={() => setIsExpanded((ex) => !ex)}
+      >
+        {isExpanded ? collapseButtonText : expandButtonText}
+      </span>
+    </div>
+  );
 }
